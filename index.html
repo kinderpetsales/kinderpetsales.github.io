@@ -197,17 +197,17 @@
 익명 연락은 민폐입니다. 🐾`
     };
 
-    // 🔒 1. 페이지 비밀번호 보호 로직
-    let isAuthorized = false;
+    // 🔒 1. 페이지 비밀번호 보호 로직 (Session Storage 적용)
+    let isAuthorized = sessionStorage.getItem("isAuthorized") === "true";
+    
     while (!isAuthorized) {
-      // 입력창 문구도 백틱을 사용하여 깔끔하게 줄바꿈을 적용했습니다.
       const userInput = prompt(`댕냥이 분양센터 접속을 위한 비밀번호를 입력해주세요.
 비밀번호는 공지글에서 확인 가능합니다.`);
       
       if (userInput === CONFIG.PAGE_PASSWORD) {
         isAuthorized = true; 
+        sessionStorage.setItem("isAuthorized", "true"); // 인증 상태 저장
       } else if (userInput === null) {
-        // [디테일 1] 취소 시 사용자 편의를 위한 '새로고침' 버튼 추가
         document.body.innerHTML = `
           <div style="text-align: center; padding: 100px 20px; color: #666; font-family: sans-serif;">
             <h2 style="font-size: 24px; color: #d33;">접근이 차단되었습니다 🚫</h2>

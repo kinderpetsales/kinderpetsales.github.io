@@ -188,16 +188,21 @@
 
   <script>
     // ⚙️ [확장성 디자인] 환경 설정 변수 모음
-    // 나중에 문구나 비밀번호를 바꿀 일이 생기면, 복잡한 아래 코드를 볼 필요 없이 오직 이곳의 텍스트만 수정하시면 됩니다!
     const CONFIG = {
       PAGE_PASSWORD: "5877",
-      ALERT_MESSAGE: "🚨 잠깐! 연락 전 필수 확인 🚨\n\n상대에게 반드시 [댕냥이 유치원]과 동일한 프로필로 연락해주세요.\n익명 연락은 민폐입니다. 🐾"
+      // ⭐ 백틱( ` ) 기호를 사용하여 엔터키를 친 그대로 화면에 나오도록 수정했습니다.
+      ALERT_MESSAGE: `🚨 잠깐! 연락 전 필수 확인 🚨
+
+상대에게 반드시 [댕냥이 유치원]과 동일한 프로필로 연락해주세요.
+익명 연락은 민폐입니다. 🐾`
     };
 
     // 🔒 1. 페이지 비밀번호 보호 로직
     let isAuthorized = false;
     while (!isAuthorized) {
-      const userInput = prompt("댕냥이 분양센터 접속을 위한 비밀번호를 입력해주세요.\n비밀번호는 공지글에서 확인가능합니다.");
+      // 입력창 문구도 백틱을 사용하여 깔끔하게 줄바꿈을 적용했습니다.
+      const userInput = prompt(`댕냥이 분양센터 접속을 위한 비밀번호를 입력해주세요.
+비밀번호는 공지글에서 확인 가능합니다.`);
       
       if (userInput === CONFIG.PAGE_PASSWORD) {
         isAuthorized = true; 
@@ -366,7 +371,7 @@
       else document.getElementById("btn-cat").classList.add("active");
     }
 
-    // ⭐ [디테일 2] 누락되었던 주소 자동 보정 기능 복구
+    // ⭐ [디테일 2] 누락되었던 주소 자동 보정 기능 적용
     document.getElementById("board").addEventListener("click", (event) => {
       const targetLink = event.target.closest(".post-link");
       if (targetLink) {
@@ -386,7 +391,6 @@
     loadData();
     updateAndGetVisitCount();
   </script>
-    
-  </script>
+
 </body>
 </html>

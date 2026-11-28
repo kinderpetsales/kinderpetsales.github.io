@@ -8,19 +8,25 @@ dialog{border:0;padding:0;width:100%;max-width:510px;height:100%;height:100dvh;m
 [hidden]{display:none!important}.auth-screen{max-width:420px;margin:60px auto;padding:24px;text-align:center}.auth-screen input{font:inherit;width:100%;padding:13px;margin:12px 0;border:1px solid #c8b980;border-radius:8px}.auth-screen button{padding:12px 16px;background:#ffe58e;border:1px solid #c5a747;border-radius:8px}.auth-screen p{white-space:pre-line;line-height:1.6}.auth-screen [role=alert]{color:#a52222}.photo-error{display:grid;place-items:center;color:#786b49;font-size:12px;text-align:center}.detail-info p{white-space:pre-wrap;overflow-wrap:anywhere}.memo{white-space:pre-line;overflow-wrap:anywhere}.bottom{justify-content:space-between}.contact:disabled{opacity:.5;cursor:not-allowed}
 </style></head><body>
 <section id="auth" class="auth-screen"><h1>🐾 댕냥이 분양센터</h1><p>댕냥이 분양센터 접속을 위한 비밀번호를 입력해주세요.
-비밀번호는 공지글에서 확인 가능합니다.</p><form id="authForm"><input id="pw" type="password" required autocomplete="off" aria-label="분양센터 비밀번호"><button type="submit" id="authSubmit">입장하기</button></form><p id="authError" role="alert"></p></section><div id="app" hidden><header class="sticky"><div class="shell"><div class="heading"><div><h1>🐾 댕냥이 분양센터</h1><small id="total"></small></div><div class="month" id="visitCount">today : -</div></div><div class="categories"><button id="dog" aria-pressed="true">🐶 강아지</button><button id="cat" aria-pressed="false">🐱 고양이</button></div><div class="toolbar"><select id="region" aria-label="지역 선택"></select><div class="switch" aria-label="보기 방식"><button id="list" aria-label="가로 압축형" title="가로 압축형" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="5" rx="1"/><rect x="3" y="15" width="5" height="5" rx="1"/><path d="M12 5h9m-9 3h6m-6 8h9m-9 3h6"/></svg></button><button id="grid" aria-label="2열 카드형" title="카드형" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button></div></div><div class="options"><label><input type="checkbox" id="only">사진이 첨부된 글만</label><label><input type="checkbox" id="hide">사진 가리기</label></div></div></header>
+비밀번호는 공지글에서 확인 가능합니다.</p><form id="authForm"><input id="pw" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="off" aria-label="분양센터 비밀번호"><button type="submit" id="authSubmit">입장하기</button></form><p id="authError" role="alert"></p></section><div id="app" hidden><header class="sticky"><div class="shell"><div class="heading"><div><h1>🐾 댕냥이 분양센터</h1><small id="total"></small></div><div class="month" id="visitCount">today : -</div></div><div class="categories"><button id="dog" aria-pressed="true">🐶 강아지</button><button id="cat" aria-pressed="false">🐱 고양이</button></div><div class="toolbar"><select id="region" aria-label="지역 선택"></select><div class="switch" aria-label="보기 방식"><button id="list" aria-label="가로 압축형" title="가로 압축형" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="5" rx="1"/><rect x="3" y="15" width="5" height="5" rx="1"/><path d="M12 5h9m-9 3h6m-6 8h9m-9 3h6"/></svg></button><button id="grid" aria-label="2열 카드형" title="카드형" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button></div></div><div class="options"><label><input type="checkbox" id="only">사진이 첨부된 글만</label><label><input type="checkbox" id="hide">사진 가리기</label></div></div></header>
 <main class="shell"><div class="status"><strong id="result" aria-live="polite"></strong><span id="viewLabel"></span></div><div id="board" class="board list"></div><div class="notice">상대에게 반드시 [댕냥이 유치원]과 동일한 프로필로 연락해주세요. 익명 연락은 민폐입니다. 🐾</div></main>
 <dialog id="detail" aria-labelledby="detailTitle"><div class="detail-frame"><div class="detail-head"><button id="back" aria-label="상세보기 닫기">‹ 목록</button><strong>분양글 상세</strong><span id="detailId"></span></div><div class="detail-body" id="detailBody"></div><div class="detail-footer"><button class="contact" id="contact">💬 오픈카톡 연락하기</button><small>상대에게 유치원과 동일한 프로필로 연락해주세요.</small></div></div></dialog></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const ENDPOINT='https://ivqyxdtmyqopjlfaxdrj.supabase.co/functions/v1/sale-board';
+// 비밀번호 변경은 이 한 줄만 수정하세요. (화면 잠금용, 실제 서버 인증 아님)
+const CONFIG = { PAGE_PASSWORD: "5051" };
+const SUPABASE_URL = "https://ivqyxdtmyqopjlfaxdrj.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2cXl4ZHRteXFvcGpsZmF4ZHJqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1NDQzMjYsImV4cCI6MjA5ODEyMDMyNn0.cVLJ8vIAwPZp7CarO_J_fY4kGai4Yoe3yOvF-zjCBPQ"; // 공개용 anon 키만 사용
+const TABLE = 'sale';
+const BASE_FIELDS='id,nick_name,specification,memo,link,type,valid_month,region';
+const AUTH_HEADERS={apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`};
 const ALERT_MESSAGE=`🚨 잠깐! 연락 전 필수 확인 🚨
 
 상대에게 반드시 [댕냥이 유치원]과 동일한 프로필로 연락해주세요.
 익명 연락은 민폐입니다. 🐾`;
 let data=[], password='', loaded=false, signedAt=0, refreshing=null, visitDone=false;
-const SESSION='sale-v4-auth';
+const SESSION='sale-v4-local-auth';
 const regions=['서울','경기','강원','충청','경상','전라','제주'];
 function getPref(key,def){try{return localStorage.getItem('sale-v4-'+key)??def}catch{return def}}function setPref(key,val){try{localStorage.setItem('sale-v4-'+key,val)}catch{}}
 let view=getPref('view','list')==='grid'?'grid':'list',type=location.hash==='#cat'?'cat':'dog',region='all',only=false,hide=getPref('hide','false')==='true',selected=null,page=0,lastFocus=null,scrollYBefore=0,touchX=null;
@@ -28,19 +34,58 @@ $('hide').checked=hide;
 function photo(d,p){return d.photos[p]||null}
 function setImage(im,d,p){const src=photo(d,p);if(!src){im.removeAttribute('src');im.alt='사진을 불러올 수 없습니다.';return}im.src=src;im.onerror=()=>{im.onerror=null;im.alt='사진을 불러올 수 없습니다. 새로고침해주세요.';im.removeAttribute('src')}}
 function normalize(r){return {id:r.id,name:String(r.nick_name??''),region:String(r.region??''),spec:String(r.specification??''),memo:String(r.memo??''),link:String(r.link??''),month:r.valid_month,n:Math.min(3,Math.max(0,Number(r.photo_count)||0)),type:r.type,photos:Array.isArray(r.photos)?r.photos:[]}}
+async function readRows(fields){
+  const rows=[];
+  for(let offset=0;offset<10000;offset+=500){
+    const q=new URLSearchParams({select:fields,order:'id.asc',limit:'500',offset:String(offset)});
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?${q}`,{headers:AUTH_HEADERS,cache:'no-store'});
+    if(!res.ok){const e=new Error('게시글 조회 오류');e.status=res.status;try{e.code=(await res.json()).code}catch{};throw e}
+    const batch=await res.json();if(!Array.isArray(batch))throw new Error('board');
+    rows.push(...batch);if(batch.length<500)return rows;
+  }
+  throw new Error('게시글 조회 한도 초과');
+}
+function publishedPaths(r){return r.photos_approved===true&&Array.isArray(r.image_paths)?r.image_paths.filter(p=>typeof p==='string'&&/^[0-9a-f-]{36}\/[1-3]\.webp$/.test(p)).slice(0,3):[]}
+async function signedPhotos(paths){
+  const signed=new Map();
+  for(let i=0;i<paths.length;i+=100){
+    const res=await fetch(`${SUPABASE_URL}/storage/v1/object/sign/sale-photos`,{method:'POST',headers:{...AUTH_HEADERS,'Content-Type':'application/json'},body:JSON.stringify({paths:paths.slice(i,i+100),expiresIn:900}),cache:'no-store'});
+    if(!res.ok)throw new Error('사진 조회 권한 또는 저장소 오류');
+    const rows=await res.json();if(!Array.isArray(rows))throw new Error('사진 주소 오류');
+    for(const row of rows){
+      const raw=row.signedURL||row.signedUrl;
+      if(typeof raw!=='string'||!paths.includes(row.path))continue;
+      const u=new URL(raw.startsWith('/object/sign/')?SUPABASE_URL+'/storage/v1'+raw:raw,SUPABASE_URL);
+      if(u.origin===SUPABASE_URL&&u.pathname.startsWith('/storage/v1/object/sign/sale-photos/'))signed.set(row.path,u.href);
+    }
+  }
+  return signed;
+}
 async function requestBoard(visit=false){
-  const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password,photos:!hide,visit}),cache:'no-store'});
-  if(res.status===401){const e=new Error('password');e.auth=true;throw e}
-  if(!res.ok)throw new Error('board');
-  const result=await res.json();if(!Array.isArray(result.rows))throw new Error('board');
-  data=result.rows.map(normalize);if(hide)data.forEach(d=>d.photos=[]);signedAt=Date.now();
-  if(visit){$('visitCount').textContent='today : '+(result.count??'오류');visitDone=true}
+  let rows;
+  try{rows=await readRows(BASE_FIELDS+',image_paths,photos_approved')}
+  catch(e){
+    // 아직 사진 컬럼을 만들지 않았거나 공개용 키에 사진 컬럼 권한이 없는 경우 기존 텍스트 글을 표시.
+    if(![400,401,403].includes(e.status)&&!['42703','42501','PGRST204'].includes(e.code))throw e;
+    rows=await readRows(BASE_FIELDS);
+  }
+  const paths=[...new Set(rows.flatMap(publishedPaths))];
+  let signed=new Map();
+  if(!hide&&paths.length){try{signed=await signedPhotos(paths)}catch{console.warn('사진 조회를 완료하지 못했습니다. 텍스트 분양글은 유지합니다.')}}
+  data=rows.map(r=>{const ps=publishedPaths(r);return normalize({...r,photo_count:ps.length,photos:hide?[]:ps.map(p=>signed.get(p)||null)})});
+  if(hide)data.forEach(d=>d.photos=[]);signedAt=Date.now();
+  if(visit){
+    try{const res=await fetch(`${SUPABASE_URL}/rest/v1/rpc/increment_visit_and_get_count`,{method:'POST',headers:{...AUTH_HEADERS,'Content-Type':'application/json'},body:'{}',cache:'no-store'});if(!res.ok)throw new Error('count');const v=await res.json();const count=typeof v==='number'?v:Array.isArray(v)?v[0]?.count:v?.count;$('visitCount').textContent='today : '+(count??'오류')}
+    catch{$('visitCount').textContent='today : 오류'}
+    visitDone=true;
+  }
 }
 function showAuth(message=''){
   password='';loaded=false;data=[];try{sessionStorage.removeItem(SESSION)}catch{}
   if($('detail').open)$('detail').close();$('board').replaceChildren();$('detailBody').replaceChildren();$('app').hidden=true;$('auth').hidden=false;$('authError').textContent=message;$('pw').value='';
 }
 async function enter(value){
+  if(value!==CONFIG.PAGE_PASSWORD){showAuth('비밀번호가 틀렸습니다. 다시 확인해주세요.');return}
   $('authSubmit').disabled=true;password=value;$('authError').textContent='데이터를 불러오는 중입니다... 🐾';
   try{await requestBoard(!visitDone);loaded=true;try{sessionStorage.setItem(SESSION,password)}catch{};$('pw').value='';$('auth').hidden=true;$('app').hidden=false;render()}
   catch(e){showAuth(e.auth?'비밀번호가 틀렸습니다. 다시 확인해주세요.':'데이터를 불러오는 데 실패했습니다. 잠시 후 다시 시도해주세요.');}
@@ -62,9 +107,9 @@ function renderDetail(){const d=selected;if(!d)return;const b=$('detailBody');b.
 function updatePhoto(){if(!selected||!$('heroImage'))return;const im=$('heroImage');im.alt=`첨부 사진 ${page+1}/${selected.n}`;setImage(im,selected,page);$('heroCount').textContent=`${page+1} / ${selected.n}`;$('prev').disabled=page===0;$('next').disabled=page===selected.n-1;Array.from($('dots').children).forEach((e,i)=>e.setAttribute('aria-current',i===page?'true':'false'))}function changePage(delta){if(!selected)return;page=Math.max(0,Math.min(selected.n-1,page+delta));updatePhoto()}
 $('back').onclick=()=>$('detail').close();$('detail').addEventListener('close',()=>{document.body.classList.remove('modal-open');selected=null;window.scrollTo(0,scrollYBefore);lastFocus?.focus({preventScroll:true})});$('detail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')changePage(1);if(e.key==='ArrowLeft')changePage(-1)});function contactUrl(link){try{const v=link.trim();const u=new URL(/^https?:\/\//i.test(v)?v:'https://'+v);return u.protocol==='https:'&&u.hostname==='open.kakao.com'&&!u.username&&!u.password&&!u.port?u.href:null}catch{return null}}
 $('contact').onclick=()=>{if(!selected)return;const u=contactUrl(selected.link);if(!u){alert('등록된 오픈카톡 링크가 올바르지 않습니다.');return}alert(ALERT_MESSAGE);window.open(u,'_blank','noopener,noreferrer')};
-for(const t of ['dog','cat'])$(t).onclick=()=>{type=t;region='all';history.replaceState(null,'','#'+t);render()};for(const v of ['list','grid'])$(v).onclick=()=>{view=v;setPref('view',v);render()};$('region').onchange=e=>{region=e.target.value;render()};$('only').onchange=e=>{only=e.target.checked;render()};$('hide').onchange=e=>{hide=e.target.checked;setPref('hide',String(hide));if(hide){data.forEach(d=>d.photos=[]);render()}else refreshPhotos(true)};
+for(const t of ['dog','cat'])$(t).onclick=()=>{type=t;region='all';history.replaceState(null,'','#'+t);render()};for(const v of ['list','grid'])$(v).onclick=()=>{view=v;setPref('view',v);render()};$('region').onchange=e=>{region=e.target.value;render()};$('only').onchange=e=>{only=e.target.checked;render()};$('hide').onchange=e=>{hide=e.target.checked;setPref('hide',String(hide));if(hide){data.forEach(d=>d.photos=[]);render()}else{render();refreshPhotos(true)}};
 $('authForm').onsubmit=e=>{e.preventDefault();enter($('pw').value)};
-let saved='';try{saved=sessionStorage.getItem(SESSION)||''}catch{};if(saved)enter(saved);
+let saved='';try{saved=sessionStorage.getItem(SESSION)||''}catch{};if(saved===CONFIG.PAGE_PASSWORD)enter(saved);else if(saved){try{sessionStorage.removeItem(SESSION)}catch{}}
 window.addEventListener('focus',()=>refreshPhotos());setInterval(()=>refreshPhotos(),60000);
 
 </script></body></html>

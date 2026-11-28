@@ -1,115 +1,396 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>댕냥이 분양센터</title>
-<style>
-:root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;color:#39362b;background:#f4f3ef;--ink:#493b19;--muted:#776b4f;--line:#e4dcc3;--yellow:#ffdf66;--paper:#fff3b5}*{box-sizing:border-box}body{margin:0}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8b6720;outline-offset:3px}.shell{max-width:1120px;margin:auto;padding:0 12px}.sticky{position:sticky;top:0;z-index:5;background:#f4f3ef;border-bottom:1px solid #ded9cc;box-shadow:0 4px 12px #4c39110a;padding-top:env(safe-area-inset-top,0px)}.heading{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 0 9px}.heading h1{font-size:19px;margin:0;letter-spacing:-.7px}.heading small{display:block;font-size:11px;color:var(--muted);margin-top:4px}.month{font-size:11px;color:#786949;white-space:nowrap}.categories,.toolbar,.options{display:flex;align-items:center;gap:8px}.categories button{flex:1;min-height:42px;background:white;border:1px solid #e0d9c7;border-radius:10px;font-weight:650;font-size:14px}.categories button[aria-pressed=true]{background:#ffe58e;border-color:#c9a945;color:#493b19}.toolbar{margin-top:8px}.toolbar select{flex:1;min-width:0;min-height:40px;border:1px solid #dfd8c8;border-radius:9px;background:white;padding:0 10px;font-size:13px}.switch{display:flex;border:1px solid #dfd8c8;border-radius:9px;overflow:hidden;background:white}.switch button{width:44px;height:38px;border:0;background:white;display:grid;place-items:center}.switch button+button{border-left:1px solid #dfd8c8}.switch button[aria-pressed=true]{background:#ffe58e;color:#604b17}.switch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.options{justify-content:space-between;padding:9px 0 10px;flex-wrap:wrap;gap:8px;font-size:12px}.options label{display:flex;align-items:center;gap:5px;min-height:25px;cursor:pointer}.options input{width:17px;height:17px;accent-color:#916e19;margin:0}.status{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:13px 2px 9px;font-size:12px;color:#70664f}.status strong{color:#473c21}.board{display:grid;gap:10px;padding-bottom:30px}.board.list{grid-template-columns:minmax(0,1fr)}.board.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.post{position:relative;min-width:0;text-align:left;border:1px solid #e6d38a;background:linear-gradient(150deg,#fff6c7,#fff0a7);box-shadow:0 3px 8px #644c1510;border-radius:13px;padding:10px;display:flex;gap:10px;color:var(--ink);width:100%;align-items:stretch}.post:hover{border-color:#bda044}.list .post{min-height:148px}.grid .post{flex-direction:column;gap:8px}.thumb{position:relative;overflow:hidden;border-radius:9px;flex-shrink:0;background:#f1e3a4;aspect-ratio:1;display:grid;place-items:center;color:#8c7945}.list .thumb{width:94px;align-self:center}.grid .thumb{width:100%}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb .empty{display:grid;gap:5px;text-align:center;font-size:10px;justify-items:center}.empty svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.5}.photo-count{position:absolute;right:5px;bottom:5px;background:#242424c9;color:white;border-radius:5px;padding:3px 5px;font-size:10px}.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.name{font-size:16px;font-weight:750;overflow-wrap:anywhere;white-space:normal;line-height:1.3;letter-spacing:-.35px}.grid .name{font-size:14px}.sub,.spec{font-size:12px;color:#695b35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.memo{font-size:12px;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere}.bottom{display:flex;justify-content:space-between;gap:5px;align-items:center;margin-top:auto;padding-top:3px;font-size:10px;color:#78663a}.region{display:inline-block;vertical-align:middle;white-space:nowrap;overflow-wrap:normal;border-radius:4px;background:#fceb92;color:#7a6b00;padding:2px 6px;font-size:11px;font-weight:400;line-height:1.3;letter-spacing:0;margin-left:5px}.bottom{justify-content:flex-end}.board.list .memo{min-height:69.6px}.board.grid .memo{min-height:35px;-webkit-line-clamp:2}.hidden-mode .thumb{display:none}.hidden-mode.list .post{min-height:148px}.hidden-mode.grid .post{min-height:108px}.no-results{grid-column:1/-1;text-align:center;padding:55px 10px;color:#827653;font-size:14px}.notice{font-size:11px;color:#80765e;text-align:center;padding:0 0 24px}.preview-note{font-size:10px;letter-spacing:.1px;color:#827653}
-@media(min-width:660px){.shell{padding:0 22px}.board.list{grid-template-columns:repeat(2,minmax(0,1fr))}.board.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.list .thumb{width:112px}.heading h1{font-size:23px}.options{justify-content:flex-start;gap:24px}.categories{max-width:420px}.toolbar{max-width:650px}.sticky .shell{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.heading{grid-column:1/-1}.toolbar{margin:0}.options{grid-column:1/-1}}@media(min-width:1000px){.board.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:340px){.shell{padding:0 8px}.post{padding:8px;gap:8px}.list .thumb{width:76px}.options{font-size:11px}.heading h1{font-size:17px}.grid .name{font-size:13px}.list .name{font-size:15px}}
-dialog{border:0;padding:0;width:100%;max-width:510px;height:100%;height:100dvh;max-height:100%;margin:auto;background:#fffdf5;color:var(--ink);overflow:hidden}dialog::backdrop{background:#24211ca0}.detail-frame{display:flex;flex-direction:column;height:100%}.detail-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8e1cd;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:#fffdf5;min-height:55px}.detail-head button{border:0;background:transparent;font-size:15px;padding:8px;min-height:40px}.detail-head span{font-size:12px;color:var(--muted)}.detail-body{flex:1;min-height:0;overflow:auto;padding:14px;overscroll-behavior:contain}.hero{background:#f0ece0;border-radius:12px;overflow:hidden;position:relative;display:grid;place-items:center;min-height:120px}.hero img{display:block;width:100%;max-height:54dvh;object-fit:contain}.hero button{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:#2229;color:white;font-size:24px}.hero .prev{left:8px}.hero .next{right:8px}.hero button:disabled{opacity:.28}.hero-count{position:absolute;bottom:8px;right:8px;color:white;background:#222a;border-radius:20px;padding:5px 9px;font-size:12px}.dots{display:flex;justify-content:center;gap:1px;margin:5px 0}.dots button{border:0;background:transparent;width:30px;height:30px;display:grid;place-items:center}.dots button:before{content:'';width:7px;height:7px;border-radius:50%;background:#d7c9a8}.dots button[aria-current=true]:before{background:#8c6c22;width:10px;height:10px}.detail-info{background:#fff2b8;border:1px solid #ebd992;border-radius:12px;padding:15px;margin-top:8px}.detail-info h2{font-size:19px;margin:0 0 5px;overflow-wrap:anywhere}.detail-info p{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}.detail-info h3{font-size:13px;margin:18px 0 0}.detail-footer{border-top:1px solid #e7dec5;background:#fffdf5;padding:10px 14px max(12px,env(safe-area-inset-bottom));flex-shrink:0}.contact{width:100%;min-height:49px;border:1px solid #cfab3c;border-radius:11px;background:#ffdf66;color:#493b19;font-weight:750}.detail-footer small{display:block;text-align:center;margin-top:5px;font-size:10px;color:#7c7157}.photo-hidden{padding:28px 12px;text-align:center;color:#776b4f;font-size:13px}body.modal-open{overflow:hidden}@media(min-width:660px){dialog{height:min(850px,94dvh);border-radius:18px}}
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>댕냥이 분양센터</title>
 
-[hidden]{display:none!important}.auth-screen{max-width:420px;margin:60px auto;padding:24px;text-align:center}.auth-screen input{font:inherit;width:100%;padding:13px;margin:12px 0;border:1px solid #c8b980;border-radius:8px}.auth-screen button{padding:12px 16px;background:#ffe58e;border:1px solid #c5a747;border-radius:8px}.auth-screen p{white-space:pre-line;line-height:1.6}.auth-screen [role=alert]{color:#a52222}.photo-error{display:grid;place-items:center;color:#786b49;font-size:12px;text-align:center}.detail-info p{white-space:pre-wrap;overflow-wrap:anywhere}.memo{white-space:pre-line;overflow-wrap:anywhere}.bottom{justify-content:space-between}.contact:disabled{opacity:.5;cursor:not-allowed}
-</style></head><body>
-<section id="auth" class="auth-screen"><h1>🐾 댕냥이 분양센터</h1><p>댕냥이 분양센터 접속을 위한 비밀번호를 입력해주세요.
-비밀번호는 공지글에서 확인 가능합니다.</p><form id="authForm"><input id="pw" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="off" aria-label="분양센터 비밀번호"><button type="submit" id="authSubmit">입장하기</button></form><p id="authError" role="alert"></p></section><div id="app" hidden><header class="sticky"><div class="shell"><div class="heading"><div><h1>🐾 댕냥이 분양센터</h1><small id="total"></small></div><div class="month" id="visitCount">today : -</div></div><div class="categories"><button id="dog" aria-pressed="true">🐶 강아지</button><button id="cat" aria-pressed="false">🐱 고양이</button></div><div class="toolbar"><select id="region" aria-label="지역 선택"></select><div class="switch" aria-label="보기 방식"><button id="list" aria-label="가로 압축형" title="가로 압축형" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="5" rx="1"/><rect x="3" y="15" width="5" height="5" rx="1"/><path d="M12 5h9m-9 3h6m-6 8h9m-9 3h6"/></svg></button><button id="grid" aria-label="2열 카드형" title="카드형" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button></div></div><div class="options"><label><input type="checkbox" id="only">사진이 첨부된 글만</label><label><input type="checkbox" id="hide">사진 가리기</label></div></div></header>
-<main class="shell"><div class="status"><strong id="result" aria-live="polite"></strong><span id="viewLabel"></span></div><div id="board" class="board list"></div><div class="notice">상대에게 반드시 [댕냥이 유치원]과 동일한 프로필로 연락해주세요. 익명 연락은 민폐입니다. 🐾</div></main>
-<dialog id="detail" aria-labelledby="detailTitle"><div class="detail-frame"><div class="detail-head"><button id="back" aria-label="상세보기 닫기">‹ 목록</button><strong>분양글 상세</strong><span id="detailId"></span></div><div class="detail-body" id="detailBody"></div><div class="detail-footer"><button class="contact" id="contact">💬 오픈카톡 연락하기</button><small>상대에게 유치원과 동일한 프로필로 연락해주세요.</small></div></div></dialog></div>
-<script>
-'use strict';
-const $=id=>document.getElementById(id);
-// 비밀번호 변경은 이 한 줄만 수정하세요. (화면 잠금용, 실제 서버 인증 아님)
-const CONFIG = { PAGE_PASSWORD: "5051" };
-const SUPABASE_URL = "https://ivqyxdtmyqopjlfaxdrj.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2cXl4ZHRteXFvcGpsZmF4ZHJqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1NDQzMjYsImV4cCI6MjA5ODEyMDMyNn0.cVLJ8vIAwPZp7CarO_J_fY4kGai4Yoe3yOvF-zjCBPQ"; // 공개용 anon 키만 사용
-const TABLE = 'sale';
-const BASE_FIELDS='id,nick_name,specification,memo,link,type,valid_month,region';
-const AUTH_HEADERS={apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`};
-const ALERT_MESSAGE=`🚨 잠깐! 연락 전 필수 확인 🚨
+  <style>
+    :root{
+      --bg:#f3f4f6;
+      --pin:#d33;
+      --yellow:#fff7a8;
+      --yellow-dark:#f2e57a;
+      --shadow: rgba(15,23,42,0.18);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', 'Helvetica Neue', Arial;
+    }
+
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#eef2f7);
+      overflow-x: auto;
+    }
+
+    /* 제목 */
+    h2{
+      max-width: 900px;
+      width: 100%;
+      margin: 10px auto -5px auto;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 700;
+      color: #666;
+      padding-left: 10px;
+      box-sizing: border-box;
+    }
+
+    /* 필터 버튼 영역 */
+    .filter-box{
+      max-width: 900px;
+      width: 100%;
+      margin: 10px auto 15px auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding-left: 10px;
+      box-sizing: border-box;
+      align-items: center;
+    }
+
+    .filter-btn{
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: white;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active{
+      background: #ffe58f;
+      border-color: #e0b800;
+      font-weight: 700;
+    }
+
+    /* 지역 선택 드롭다운 스타일 */
+    .region-select {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: white;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* 게시판 메인 보드 */
+    .board{
+      max-width: 900px;
+      width: 100%;
+      margin: 20px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      column-gap: 35px;
+      row-gap: 35px;
+      justify-content: center;
+      padding: 0 10px;
+      box-sizing: border-box;
+    }
+
+    /* 포스트잇 */
+    .postit{
+      padding:16px 14px;
+      border-radius:12px;
+      box-shadow:0 10px 40px var(--shadow), 0 2px 6px rgba(0,0,0,0.06);
+      transition:box-shadow .18s ease;
+      position:relative;
+      overflow:hidden;
+      min-height:180px;
+      background:linear-gradient(180deg,var(--yellow),var(--yellow-dark));
+    }
+
+    .postit:hover{
+      box-shadow:0 18px 50px rgba(15,23,42,0.24);
+    }
+
+    /* 포스트잇 하단 정보 바 */
+    .postit-footer{
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #6b5a00;
+      opacity: 0.6;
+    }
+
+    /* 핀 이모지 */
+    .pin{
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: -2px;
+      background: none;
+      width: auto;
+      height: auto;
+      display: block;
+      color: #d33;
+      font-size: 20px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+      box-shadow: none;
+    }
+
+    /* 텍스트 스타일 */
+    h1{
+      margin: 10px 0 0 0;
+      font-size:17px;
+      color:#3b2a00;
+    }
+
+    p{
+      margin:6px 0;
+      color:#3d2f00;
+      font-size:13px;
+      word-break:break-all;
+      line-height:1.3;
+    }
+
+    .meta{
+      margin-top:6px;
+      font-size:12px;
+      color:#3d2f00;
+      display:flex;
+      gap:6px;
+      align-items:center;
+      word-break:break-all;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>
+    <span id="title"></span>
+    <span id="count" style="margin-left:10px; color:#888;">(today : 0)</span>
+  </h2>
+
+  <div class="filter-box">
+    <button class="filter-btn active" id="btn-dog">🐶 강아지</button>
+    <button class="filter-btn" id="btn-cat">🐱 고양이</button>
+    
+    <select id="region-select" class="region-select">
+      <option value="all">📍 전체 지역</option>
+      <option value="서울">서울</option>
+      <option value="경기">경기</option>
+      <option value="강원">강원</option>
+      <option value="충청">충청</option>
+      <option value="경상">경상</option>
+      <option value="전라">전라</option>
+      <option value="제주">제주</option>
+    </select>
+  </div>
+
+  <main class="board" id="board"></main>
+
+  <script>
+    // ⚙️ [확장성 디자인] 환경 설정 변수 모음
+    const CONFIG = {
+      PAGE_PASSWORD: "5051",
+      // ⭐ 백틱( ` ) 기호를 사용하여 엔터키를 친 그대로 화면에 나오도록 수정했습니다.
+      ALERT_MESSAGE: `🚨 잠깐! 연락 전 필수 확인 🚨
 
 상대에게 반드시 [댕냥이 유치원]과 동일한 프로필로 연락해주세요.
-익명 연락은 민폐입니다. 🐾`;
-let data=[], password='', loaded=false, signedAt=0, refreshing=null, visitDone=false;
-const SESSION='sale-v4-local-auth';
-const regions=['서울','경기','강원','충청','경상','전라','제주'];
-function getPref(key,def){try{return localStorage.getItem('sale-v4-'+key)??def}catch{return def}}function setPref(key,val){try{localStorage.setItem('sale-v4-'+key,val)}catch{}}
-let view=getPref('view','list')==='grid'?'grid':'list',type=location.hash==='#cat'?'cat':'dog',region='all',only=false,hide=getPref('hide','false')==='true',selected=null,page=0,lastFocus=null,scrollYBefore=0,touchX=null;
-$('hide').checked=hide;
-function photo(d,p){return d.photos[p]||null}
-function setImage(im,d,p){const src=photo(d,p);if(!src){im.removeAttribute('src');im.alt='사진을 불러올 수 없습니다.';return}im.src=src;im.onerror=()=>{im.onerror=null;im.alt='사진을 불러올 수 없습니다. 새로고침해주세요.';im.removeAttribute('src')}}
-function normalize(r){return {id:r.id,name:String(r.nick_name??''),region:String(r.region??''),spec:String(r.specification??''),memo:String(r.memo??''),link:String(r.link??''),month:r.valid_month,n:Math.min(3,Math.max(0,Number(r.photo_count)||0)),type:r.type,photos:Array.isArray(r.photos)?r.photos:[]}}
-async function readRows(fields){
-  const rows=[];
-  for(let offset=0;offset<10000;offset+=500){
-    const q=new URLSearchParams({select:fields,order:'id.asc',limit:'500',offset:String(offset)});
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?${q}`,{headers:AUTH_HEADERS,cache:'no-store'});
-    if(!res.ok){const e=new Error('게시글 조회 오류');e.status=res.status;try{e.code=(await res.json()).code}catch{};throw e}
-    const batch=await res.json();if(!Array.isArray(batch))throw new Error('board');
-    rows.push(...batch);if(batch.length<500)return rows;
-  }
-  throw new Error('게시글 조회 한도 초과');
-}
-function publishedPaths(r){return r.photos_approved===true&&Array.isArray(r.image_paths)?r.image_paths.filter(p=>typeof p==='string'&&/^[0-9a-f-]{36}\/[1-3]\.webp$/.test(p)).slice(0,3):[]}
-async function signedPhotos(paths){
-  const signed=new Map();
-  for(let i=0;i<paths.length;i+=100){
-    const res=await fetch(`${SUPABASE_URL}/storage/v1/object/sign/sale-photos`,{method:'POST',headers:{...AUTH_HEADERS,'Content-Type':'application/json'},body:JSON.stringify({paths:paths.slice(i,i+100),expiresIn:900}),cache:'no-store'});
-    if(!res.ok)throw new Error('사진 조회 권한 또는 저장소 오류');
-    const rows=await res.json();if(!Array.isArray(rows))throw new Error('사진 주소 오류');
-    for(const row of rows){
-      const raw=row.signedURL||row.signedUrl;
-      if(typeof raw!=='string'||!paths.includes(row.path))continue;
-      const u=new URL(raw.startsWith('/object/sign/')?SUPABASE_URL+'/storage/v1'+raw:raw,SUPABASE_URL);
-      if(u.origin===SUPABASE_URL&&u.pathname.startsWith('/storage/v1/object/sign/sale-photos/'))signed.set(row.path,u.href);
-    }
-  }
-  return signed;
-}
-async function requestBoard(visit=false){
-  let rows;
-  try{rows=await readRows(BASE_FIELDS+',image_paths,photos_approved')}
-  catch(e){
-    // 아직 사진 컬럼을 만들지 않았거나 공개용 키에 사진 컬럼 권한이 없는 경우 기존 텍스트 글을 표시.
-    if(![400,401,403].includes(e.status)&&!['42703','42501','PGRST204'].includes(e.code))throw e;
-    rows=await readRows(BASE_FIELDS);
-  }
-  const paths=[...new Set(rows.flatMap(publishedPaths))];
-  let signed=new Map();
-  if(!hide&&paths.length){try{signed=await signedPhotos(paths)}catch{console.warn('사진 조회를 완료하지 못했습니다. 텍스트 분양글은 유지합니다.')}}
-  data=rows.map(r=>{const ps=publishedPaths(r);return normalize({...r,photo_count:ps.length,photos:hide?[]:ps.map(p=>signed.get(p)||null)})});
-  if(hide)data.forEach(d=>d.photos=[]);signedAt=Date.now();
-  if(visit){
-    try{const res=await fetch(`${SUPABASE_URL}/rest/v1/rpc/increment_visit_and_get_count`,{method:'POST',headers:{...AUTH_HEADERS,'Content-Type':'application/json'},body:'{}',cache:'no-store'});if(!res.ok)throw new Error('count');const v=await res.json();const count=typeof v==='number'?v:Array.isArray(v)?v[0]?.count:v?.count;$('visitCount').textContent='today : '+(count??'오류')}
-    catch{$('visitCount').textContent='today : 오류'}
-    visitDone=true;
-  }
-}
-function showAuth(message=''){
-  password='';loaded=false;data=[];try{sessionStorage.removeItem(SESSION)}catch{}
-  if($('detail').open)$('detail').close();$('board').replaceChildren();$('detailBody').replaceChildren();$('app').hidden=true;$('auth').hidden=false;$('authError').textContent=message;$('pw').value='';
-}
-async function enter(value){
-  if(value!==CONFIG.PAGE_PASSWORD){showAuth('비밀번호가 틀렸습니다. 다시 확인해주세요.');return}
-  $('authSubmit').disabled=true;password=value;$('authError').textContent='데이터를 불러오는 중입니다... 🐾';
-  try{await requestBoard(!visitDone);loaded=true;try{sessionStorage.setItem(SESSION,password)}catch{};$('pw').value='';$('auth').hidden=true;$('app').hidden=false;render()}
-  catch(e){showAuth(e.auth?'비밀번호가 틀렸습니다. 다시 확인해주세요.':'데이터를 불러오는 데 실패했습니다. 잠시 후 다시 시도해주세요.');}
-  finally{$('authSubmit').disabled=false}
-}
-async function refreshPhotos(force=false){
-  if(!loaded||hide)return;if(!force&&Date.now()-signedAt<720000)return;if(refreshing)return refreshing;
-  refreshing=(async()=>{try{await requestBoard(false);const id=selected?.id;render();if(id!==undefined){selected=data.find(d=>d.id===id)||null;if(selected){page=Math.min(page,Math.max(0,selected.n-1));renderDetail()}else if($('detail').open)$('detail').close()}}catch(e){if(e.auth)showAuth('비밀번호가 변경되었습니다. 다시 입력해주세요.');else $('viewLabel').textContent='사진 갱신 실패 · 새로고침해주세요.'}finally{refreshing=null}})();return refreshing;
-}
-function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
-function emptyThumb(){const e=el('div','empty');e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>';e.append(el('span','','사진 없음'));return e}
-function render(){ $('dog').setAttribute('aria-pressed',type==='dog');$('cat').setAttribute('aria-pressed',type==='cat');$('list').setAttribute('aria-pressed',view==='list');$('grid').setAttribute('aria-pressed',view==='grid');$('total').textContent=`강아지 ${data.filter(d=>d.type==='dog').length}명 · 고양이 ${data.filter(d=>d.type==='cat').length}명`;
-const base=data.filter(d=>d.type===type&&(!only||d.n>0));$('region').replaceChildren(...['all',...regions].map(r=>{const o=el('option','',r==='all'?`📍 전체 지역 (${base.length})`:`${r} (${base.filter(d=>d.region===r).length})`);o.value=r;return o}));$('region').value=region;
-const items=base.filter(d=>region==='all'||d.region===region);$('result').textContent=`분양글 ${items.length}개`;$('viewLabel').textContent=hide?'사진 가림 적용 중':view==='list'?'가로 압축형':'카드형';const b=$('board');b.className=`board ${view}${hide?' hidden-mode':''}`;b.replaceChildren();if(!items.length){b.append(el('div','no-results','선택한 조건의 게시글이 없습니다. 🐾'));return}
-for(const d of items){const c=el('button','post');c.type='button';c.setAttribute('aria-label',`${d.name} 분양글 상세 보기`);if(!hide){const t=el('div','thumb');if(d.n){const im=el('img');im.alt='첨부 사진';im.loading='lazy';im.decoding='async';setImage(im,d,0);t.append(im,el('span','photo-count',`📷 ${d.n}`))}else t.append(emptyThumb());c.append(t)}const info=el('div','info');info.append(profileTitle(d),el('span','spec',`📏 ${d.spec}`),el('span','memo',d.memo));const foot=el('span','bottom');foot.append(el('span','',`${d.month??''}월 분양`),el('span','',`#${d.id} · 상세 ›`));info.append(foot);c.append(info);c.addEventListener('click',()=>openDetail(d,c));b.append(c)}}
-function openDetail(d,trigger){selected=d;page=0;lastFocus=trigger;scrollYBefore=window.scrollY;renderDetail();$('detail').showModal();document.body.classList.add('modal-open');$('detailBody').scrollTop=0;$('back').focus({preventScroll:true})}
-function profileTitle(d,tag='span'){const title=el(tag,'name',d.name);if(d.region){title.append(document.createTextNode(' '),el('span','region',d.region))}return title}
-function renderDetail(){const d=selected;if(!d)return;const b=$('detailBody');b.replaceChildren();$('detailId').textContent=`#${d.id}`;$('contact').disabled=!contactUrl(d.link);if(d.n&&!hide){const h=el('div','hero');h.id='hero';const im=el('img');im.id='heroImage';im.alt='첨부 사진';h.append(im);const prev=el('button','prev','‹');prev.id='prev';prev.setAttribute('aria-label','이전 사진');prev.onclick=()=>changePage(-1);const next=el('button','next','›');next.id='next';next.setAttribute('aria-label','다음 사진');next.onclick=()=>changePage(1);const count=el('span','hero-count');count.id='heroCount';h.append(prev,next,count);h.addEventListener('touchstart',e=>touchX=e.changedTouches[0].clientX,{passive:true});h.addEventListener('touchend',e=>{if(touchX!==null){const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>35)changePage(dx<0?1:-1);touchX=null}},{passive:true});b.append(h);const dots=el('div','dots');dots.id='dots';for(let i=0;i<d.n;i++){const btn=el('button');btn.setAttribute('aria-label',`${i+1}번 사진`);btn.onclick=()=>{page=i;updatePhoto()};dots.append(btn)}b.append(dots);updatePhoto()}else if(d.n&&hide){b.append(el('div','photo-hidden','🔒 사진 가리기 모드가 적용되어 있습니다.'))}else{b.append(el('div','photo-hidden','첨부된 사진이 없는 게시글입니다.'))}const inf=el('section','detail-info');const title=profileTitle(d,'h2');title.id='detailTitle';inf.append(title,el('p','',`📏 키 / 몸무게 : ${d.spec}`),el('h3','','📝 원하는 조건 / 소개'),el('p','',d.memo),el('p','',`${d.month??''}월 분양 · #${d.id}`));b.append(inf)}
-function updatePhoto(){if(!selected||!$('heroImage'))return;const im=$('heroImage');im.alt=`첨부 사진 ${page+1}/${selected.n}`;setImage(im,selected,page);$('heroCount').textContent=`${page+1} / ${selected.n}`;$('prev').disabled=page===0;$('next').disabled=page===selected.n-1;Array.from($('dots').children).forEach((e,i)=>e.setAttribute('aria-current',i===page?'true':'false'))}function changePage(delta){if(!selected)return;page=Math.max(0,Math.min(selected.n-1,page+delta));updatePhoto()}
-$('back').onclick=()=>$('detail').close();$('detail').addEventListener('close',()=>{document.body.classList.remove('modal-open');selected=null;window.scrollTo(0,scrollYBefore);lastFocus?.focus({preventScroll:true})});$('detail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')changePage(1);if(e.key==='ArrowLeft')changePage(-1)});function contactUrl(link){try{const v=link.trim();const u=new URL(/^https?:\/\//i.test(v)?v:'https://'+v);return u.protocol==='https:'&&u.hostname==='open.kakao.com'&&!u.username&&!u.password&&!u.port?u.href:null}catch{return null}}
-$('contact').onclick=()=>{if(!selected)return;const u=contactUrl(selected.link);if(!u){alert('등록된 오픈카톡 링크가 올바르지 않습니다.');return}alert(ALERT_MESSAGE);window.open(u,'_blank','noopener,noreferrer')};
-for(const t of ['dog','cat'])$(t).onclick=()=>{type=t;region='all';history.replaceState(null,'','#'+t);render()};for(const v of ['list','grid'])$(v).onclick=()=>{view=v;setPref('view',v);render()};$('region').onchange=e=>{region=e.target.value;render()};$('only').onchange=e=>{only=e.target.checked;render()};$('hide').onchange=e=>{hide=e.target.checked;setPref('hide',String(hide));if(hide){data.forEach(d=>d.photos=[]);render()}else{render();refreshPhotos(true)}};
-$('authForm').onsubmit=e=>{e.preventDefault();enter($('pw').value)};
-let saved='';try{saved=sessionStorage.getItem(SESSION)||''}catch{};if(saved===CONFIG.PAGE_PASSWORD)enter(saved);else if(saved){try{sessionStorage.removeItem(SESSION)}catch{}}
-window.addEventListener('focus',()=>refreshPhotos());setInterval(()=>refreshPhotos(),60000);
+익명 연락은 민폐입니다. 🐾`
+    };
 
-</script></body></html>
+    // 🔒 1. 페이지 비밀번호 보호 로직 (Session Storage 적용)
+    let isAuthorized = sessionStorage.getItem("isAuthorized") === "true";
+    
+    while (!isAuthorized) {
+      const userInput = prompt(`댕냥이 분양센터 접속을 위한 비밀번호를 입력해주세요.
+비밀번호는 공지글에서 확인 가능합니다.`);
+      
+      if (userInput === CONFIG.PAGE_PASSWORD) {
+        isAuthorized = true; 
+        sessionStorage.setItem("isAuthorized", "true"); // 인증 상태 저장
+      } else if (userInput === null) {
+        document.body.innerHTML = `
+          <div style="text-align: center; padding: 100px 20px; color: #666; font-family: sans-serif;">
+            <h2 style="font-size: 24px; color: #d33;">접근이 차단되었습니다 🚫</h2>
+            <p style="line-height: 1.6;">비밀번호를 입력해야 이용하실 수 있습니다.<br>아래 버튼을 눌러 다시 시도해주세요.</p>
+            <button onclick="location.reload()" style="padding: 10px 20px; margin-top: 20px; border-radius: 8px; border: 1px solid #ccc; background: white; cursor: pointer;">새로고침 하여 다시 입력하기</button>
+          </div>
+        `;
+        throw new Error("비밀번호 입력이 취소되었습니다."); 
+      } else {
+        alert("비밀번호가 틀렸습니다. 다시 확인해주세요.");
+      }
+    }
+
+    // 🗄️ 2. 데이터베이스(Supabase) 설정 및 데이터 불러오기
+    const SUPABASE_URL = "https://ivqyxdtmyqopjlfaxdrj.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2cXl4ZHRteXFvcGpsZmF4ZHJqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1NDQzMjYsImV4cCI6MjA5ODEyMDMyNn0.cVLJ8vIAwPZp7CarO_J_fY4kGai4Yoe3yOvF-zjCBPQ";
+    const TABLE = "sale";
+
+    let allData = [];         
+    let currentType = "dog";    
+    let currentRegion = "all";  
+
+    async function loadData() {
+      try {
+        document.getElementById("board").innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; color: #888; padding: 50px 0;">
+            데이터를 불러오는 중입니다... 🐾
+          </div>
+        `;
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=*`, {
+          method: "GET",
+          headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+        });
+        const data = await res.json();
+        if (!Array.isArray(data)) return;
+        allData = data;
+        allData.sort((a, b) => a.id - b.id);
+        const dogCount = data.filter(item => item.type === "dog").length;
+        const catCount = data.filter(item => item.type === "cat").length;
+        updateTitle(dogCount, catCount);
+        updateRegionCounts();
+        renderCards(filterData());
+      } catch (err) {
+        console.error("Fetch Error:", err);
+        document.getElementById("board").innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; color: #d33; padding: 50px 0;">
+            데이터를 불러오는 데 실패했습니다. 화면을 새로고침해 주세요.
+          </div>
+        `;
+      }
+    }
+
+    async function updateAndGetVisitCount() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/increment_visit_and_get_count`, {
+          method: "POST",
+          headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json" },
+          body: JSON.stringify({})
+        });
+        if (!res.ok) throw new Error(`HTTP 오류: ${res.status}`);
+        const data = await res.json();
+        let count = (typeof data === "number") ? data : (Array.isArray(data) ? data[0]?.count : data?.count);
+        updateCount(count);
+      } catch (err) {
+        console.error("RPC 호출 실패:", err);
+        document.getElementById("count").innerText = "(today : 오류)";
+      }
+    }
+
+    function updateTitle(count1, count2) {
+      document.getElementById("title").textContent = `강아지 ${count1}마리, 고양이 ${count2}마리 등록`;
+    }
+
+    function updateCount(count) {
+      document.getElementById("count").textContent = `(today : ${count})`;
+    }
+
+    function updateRegionCounts() {
+      const regions = ["서울", "경기", "강원", "충청", "경상", "전라", "제주"];
+      const allCount = allData.filter(item => item.type === currentType).length;
+      const allOption = document.querySelector('#region-select option[value="all"]');
+      if (allOption) allOption.textContent = `📍 전체 지역 (${allCount})`;
+
+      regions.forEach(region => {
+        const count = allData.filter(item => item.type === currentType && item.region === region).length;
+        const option = document.querySelector(`#region-select option[value="${region}"]`);
+        if (option) option.textContent = `${region} (${count})`;
+      });
+    }
+
+    function filterData() {
+      return allData.filter(item => {
+        const matchType = item.type === currentType;
+        const matchRegion = currentRegion === "all" || item.region === currentRegion;
+        return matchType && matchRegion;
+      });
+    }
+
+    function renderCards(data) {
+      const board = document.getElementById("board");
+      board.innerHTML = "";
+      if (data.length === 0) {
+        board.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; color: #999; padding: 60px 0; font-size: 15px;">
+            선택하신 지역에 등록된 댕냥이가 없습니다. 🐾
+          </div>
+        `;
+        return;
+      }
+      data.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = `postit`;
+        card.innerHTML = `
+          <div class="pin">📌</div>
+          <h1>
+            ${item.nick_name ?? ""}
+            ${item.region ? `<span style="font-size:11px; color:#7a6b00; background:#fceb92; padding:2px 6px; border-radius:4px; margin-left:6px; font-weight:normal;">${item.region}</span>` : ""}
+          </h1>
+          <p>📄 ${item.specification ?? ""}</p>
+          <p>📝 ${item.memo ?? ""}</p>
+          ${item.link ? `
+            <div class="meta">
+              <span>🔗</span>
+              <span>
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="post-link">${item.link}</a>
+              </span>
+            </div>` : ""}
+          <div class="postit-footer">
+            <span>${item.valid_month}월 분양</span>
+            <span>#${item.id}</span>
+          </div>
+        `;
+        board.appendChild(card);
+      });
+    }
+
+    // 🖱️ 3. 버튼 및 상호작용 이벤트 로직
+    document.getElementById("btn-dog").addEventListener("click", () => {
+      currentType = "dog";
+      setActive("dog");
+      updateRegionCounts(); 
+      renderCards(filterData());
+    });
+
+    document.getElementById("btn-cat").addEventListener("click", () => {
+      currentType = "cat";
+      setActive("cat");
+      updateRegionCounts(); 
+      renderCards(filterData());
+    });
+
+    document.getElementById("region-select").addEventListener("change", (event) => {
+      currentRegion = event.target.value;
+      renderCards(filterData());
+    });
+
+    function setActive(type) {
+      document.getElementById("btn-dog").classList.remove("active");
+      document.getElementById("btn-cat").classList.remove("active");
+      if (type === "dog") document.getElementById("btn-dog").classList.add("active");
+      else document.getElementById("btn-cat").classList.add("active");
+    }
+
+    // ⭐ [디테일 2] 누락되었던 주소 자동 보정 기능 적용
+    document.getElementById("board").addEventListener("click", (event) => {
+      const targetLink = event.target.closest(".post-link");
+      if (targetLink) {
+        event.preventDefault(); 
+        
+        alert(CONFIG.ALERT_MESSAGE); 
+        
+        let finalUrl = targetLink.getAttribute("href");
+        if (!finalUrl.startsWith("http://") && !finalUrl.startsWith("https://")) {
+            finalUrl = "https://" + finalUrl;
+        }
+        window.open(finalUrl, "_blank", "noopener,noreferrer");
+      }
+    });
+
+    // 초기 실행 함수
+    loadData();
+    updateAndGetVisitCount();
+  </script>
+
+</body>
+</html>

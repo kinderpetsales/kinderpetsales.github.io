@@ -106,16 +106,23 @@ function profileTitle(d,tag='span'){const title=el(tag,'name',d.name);if(d.regio
 function renderDetail(){const d=selected;if(!d)return;const b=$('detailBody');b.replaceChildren();$('detailId').textContent=`#${d.id}`;const link=$('contact'),url=contactUrl(d.link);if(url){link.setAttribute('href',url);link.setAttribute('aria-disabled','false')}else{link.removeAttribute('href');link.setAttribute('aria-disabled','true')}if(d.n&&!hide){const h=el('div','hero');h.id='hero';const im=el('img');im.id='heroImage';im.alt='첨부 사진';h.append(im);const prev=el('button','prev','‹');prev.id='prev';prev.setAttribute('aria-label','이전 사진');prev.onclick=()=>changePage(-1);const next=el('button','next','›');next.id='next';next.setAttribute('aria-label','다음 사진');next.onclick=()=>changePage(1);const count=el('span','hero-count');count.id='heroCount';h.append(prev,next,count);h.addEventListener('touchstart',e=>touchX=e.changedTouches[0].clientX,{passive:true});h.addEventListener('touchend',e=>{if(touchX!==null){const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>35)changePage(dx<0?1:-1);touchX=null}},{passive:true});b.append(h);const dots=el('div','dots');dots.id='dots';for(let i=0;i<d.n;i++){const btn=el('button');btn.setAttribute('aria-label',`${i+1}번 사진`);btn.onclick=()=>{page=i;updatePhoto()};dots.append(btn)}b.append(dots);updatePhoto()}else if(d.n&&hide){b.append(el('div','photo-hidden','🔒 사진 가리기 모드가 적용되어 있습니다.'))}else{b.append(el('div','photo-hidden','첨부된 사진이 없는 게시글입니다.'))}const inf=el('section','detail-info');const title=profileTitle(d,'h2');title.id='detailTitle';inf.append(title,el('p','',`📏 키 / 몸무게 : ${d.spec}`),el('h3','','📝 원하는 조건 / 소개'),el('p','',d.memo),el('p','',`${d.month??''}월 분양 · #${d.id}`));b.append(inf)}
 function updatePhoto(){if(!selected||!$('heroImage'))return;const im=$('heroImage');im.alt=`첨부 사진 ${page+1}/${selected.n}`;setImage(im,selected,page);$('heroCount').textContent=`${page+1} / ${selected.n}`;$('prev').disabled=page===0;$('next').disabled=page===selected.n-1;Array.from($('dots').children).forEach((e,i)=>e.setAttribute('aria-current',i===page?'true':'false'))}function changePage(delta){if(!selected)return;page=Math.max(0,Math.min(selected.n-1,page+delta));updatePhoto()}
 $('back').onclick=()=>$('detail').close();$('detail').addEventListener('close',()=>{document.body.classList.remove('modal-open');selected=null;window.scrollTo(0,scrollYBefore);lastFocus?.focus({preventScroll:true})});$('detail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')changePage(1);if(e.key==='ArrowLeft')changePage(-1)});function contactUrl(link){try{const v=link.trim();const u=new URL(/^https?:\/\//i.test(v)?v:'https://'+v);return u.protocol==='https:'&&u.hostname==='open.kakao.com'&&!u.username&&!u.password&&!u.port?u.href:null}catch{return null}}
-// 최초 분양센터처럼 실제 링크의 클릭을 가로채 경고 후 새 창으로 이동합니다.
+// 정상 링크는 브라우저의 기본 <a target="_blank"> 이동을 그대로 사용합니다.
 $('detail').addEventListener('click', event => {
   const targetLink = event.target.closest('.post-link');
   if (!targetLink) return;
-  event.preventDefault();
-  if (!selected || targetLink.getAttribute('aria-disabled') === 'true') return;
+  if (!selected || targetLink.getAttribute('aria-disabled') === 'true') {
+    event.preventDefault();
+    return;
+  }
   const finalUrl = contactUrl(targetLink.getAttribute('href') || '');
-  if (!finalUrl) { alert('등록된 오픈카톡 링크가 올바르지 않습니다.'); return; }
+  if (!finalUrl) {
+    event.preventDefault();
+    alert('등록된 오픈카톡 링크가 올바르지 않습니다.');
+    return;
+  }
+  targetLink.setAttribute('href', finalUrl);
   alert(ALERT_MESSAGE);
-  window.open(finalUrl, "_blank", "noopener,noreferrer");
+  // 정상 링크는 preventDefault() 및 window.open() 없이 기본 동작으로 이동.
 });
 for(const t of ['dog','cat'])$(t).onclick=()=>{type=t;region='all';history.replaceState(null,'','#'+t);render()};for(const v of ['list','grid'])$(v).onclick=()=>{view=v;setPref('view',v);render()};$('region').onchange=e=>{region=e.target.value;render()};$('only').onchange=e=>{only=e.target.checked;render()};$('hide').onchange=e=>{hide=e.target.checked;setPref('hide',String(hide));if(hide){data.forEach(d=>d.photos=[]);render()}else{render();refreshPhotos(true)}};
 $('authForm').onsubmit=e=>{e.preventDefault();enter($('pw').value)};

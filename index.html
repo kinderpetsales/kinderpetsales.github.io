@@ -237,12 +237,13 @@
             데이터를 불러오는 중입니다... 🐾
           </div>
         `;
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=*`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=id,nick_name,specification,memo,link,type,valid_month,region`, {
           method: "GET",
           headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
         });
+        if (!res.ok) throw new Error(`게시글 조회 HTTP 오류: ${res.status}`);
         const data = await res.json();
-        if (!Array.isArray(data)) return;
+        if (!Array.isArray(data)) throw new Error("게시글 응답 형식 오류");
         allData = data;
         allData.sort((a, b) => a.id - b.id);
         const dogCount = data.filter(item => item.type === "dog").length;
